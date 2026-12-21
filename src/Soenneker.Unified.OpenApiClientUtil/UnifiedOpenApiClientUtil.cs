@@ -14,6 +14,7 @@ namespace Soenneker.Unified.OpenApiClientUtil;
 /// <inheritdoc cref="IUnifiedOpenApiClientUtil" />
 public sealed class UnifiedOpenApiClientUtil : IUnifiedOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<UnifiedOpenApiClient> _client;
 
     public UnifiedOpenApiClientUtil(IUnifiedOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class UnifiedOpenApiClientUtil : IUnifiedOpenApiClientUtil
             var clientProvider = (IUnifiedOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new UnifiedOpenApiClient(requestAdapter);
         });
