@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Unified.HttpClients" Version="11.0.240" />
-        <PackageReference Include="Soenneker.Unified.OpenApiClient" Version="11.0.231" />
+        <PackageReference Include="Soenneker.Unified.OpenApiClient" Version="11.0.232" />
     </ItemGroup>
 </Project>
